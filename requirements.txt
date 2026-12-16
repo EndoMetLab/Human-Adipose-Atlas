@@ -1,0 +1,23 @@
+# Dependency inventory; install per analysis environment.
+Pillow
+anndata
+bbknn
+chex
+gseapy
+h5py
+matplotlib
+numpy
+pandas
+pyliger
+scanorama
+scanpy
+scarches
+scib-metrics
+scipy
+scvi-tools
+scikit-learn
+torch
+umap-learn
+jax
+jaxlib
+

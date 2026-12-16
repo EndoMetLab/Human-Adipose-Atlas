@@ -1,0 +1,17 @@
+library(Matrix)
+library(SeuratObject)
+m=read.csv(gzfile(Sys.glob("../66_*/*Stromal*gz")))
+canonical=function(x)sub("^.*__(Jalkanen_unpubl_[^_]+_.*)$","\\1",x)
+ids=canonical(m$cell_id[m$dataset=="CAP"])
+o=readRDS(Sys.glob("../../../CAP_J*/*.rds"))
+a=o[["RNA"]]
+x=LayerData(a,layer="counts",fast=TRUE)
+cells=canonical(Cells(a,layer="counts"))
+k=match(ids,cells)
+stopifnot(!anyNA(k),!anyDuplicated(k),!anyDuplicated(cells),identical(Features(a,layer="counts"),readLines("../depot_split_v1/cap.genes")))
+y=x[,k]
+stopifnot(all(y@x==round(y@x)))
+writeBin(y@i,"asc.i")
+writeBin(y@p,"asc.p")
+writeBin(as.integer(y@x),"asc.x")
+print(dim(y))

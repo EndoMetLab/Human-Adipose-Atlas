@@ -1,0 +1,15 @@
+library(Matrix)
+library(SeuratObject)
+m=read.csv(gzfile(Sys.glob("../66_*/*Adipocyte*gz")))
+m=sub("^.*__(Jalkanen_unpubl_[^_]+_.*)$","\\1",m$cell_id[m$dataset=="CAP"])
+o=readRDS(Sys.glob("../../../CAP_J*/*.rds"))
+a=o[["RNA"]]
+x=LayerData(a,layer="counts",fast=TRUE)
+k=match(m,sub("^.*__(Jalkanen_unpubl_[^_]+_.*)$","\\1",Cells(a,layer="counts")))
+stopifnot(!anyNA(k),!anyDuplicated(k))
+y=x[,k]
+rownames(y)=Features(a,layer="counts")
+rm(x,o,a);gc()
+print(dim(y))
+writeMM(y,"cap.mtx")
+writeLines(rownames(y),"cap.genes")

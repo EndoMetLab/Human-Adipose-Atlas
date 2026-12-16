@@ -1,0 +1,12 @@
+level1_id,level1_label,CAP_nuclei,GSE176171_nuclei
+ADP,Adipocyte,45203,24687
+ASC,Stromal/ASC,40256,26856
+MYE,Myeloid/DC,49287,17961
+END,Endothelial,13421,14799
+LYE,Lymphatic endothelial,1901,2685
+MES,Mesothelial,24133,30482
+MSI,Mesothelial/stromal,14249,0
+PSC,Pericyte/SMC,5147,4199
+LYM,Lymphoid,19232,7763
+MAS,Mast,3980,1079
+NEU,Neural-like,519,0
